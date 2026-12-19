@@ -39,13 +39,13 @@ License: Apache-2.0
 Contributor: miquelduranfrigola
 Incorporation Date: '2024-12-17'
 Last Packaging Date: '2026-11-16'
-Release: v3.0.1
+Release: v1.0.0
 S3: https://ersilia-models-zipped.s3.eu-central-1.amazonaws.com/eos8aa5.zip
 DockerHub: https://hub.docker.com/r/ersiliaos/eos8aa5
 Docker Architecture:
   - AMD64
   - ARM64
-Apptainer: https://models-sif.s3.eu-north-1.amazonaws.com/eos8aa5_v3.sif
+Apptainer: https://models-sif.s3.eu-north-1.amazonaws.com/eos8aa5_v1.sif
 Model Size: 344.0
 Environment Size: 1703.0
 Image Size: 813.03

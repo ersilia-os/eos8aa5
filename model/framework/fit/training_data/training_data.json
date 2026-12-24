@@ -1,0 +1,40 @@
+{
+  "eos_id": "eos8aa5",
+  "slug": "kgpgt-embedding",
+  "task": "Representation",
+  "subtask": "Featurization",
+  "status": "pointers_only",
+  "caveat": "KPGT was pretrained on almost every structure in ChEMBL 29, with no held-out part. Molecules from ChEMBL-based benchmarks were most likely seen in pretraining, as structures only: no activity data were used.",
+  "licence_note": "The structures come from ChEMBL 29, so the ChEMBL terms apply. The authors published their SMILES list on figshare under an MIT label.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "chembl29-kpgt",
+      "status": "pointer",
+      "dataset_role": "self-supervised-pretraining",
+      "dataset": "ChEMBL 29 (July 2021), as the SMILES list published by the KPGT authors; figshare 19914811, version 1, datasets.zip",
+      "n_compounds": 2084723,
+      "label_type": "continuous",
+      "label_rule": "200 RDKit descriptors, normalised to 0-1, and 512 RDKit fingerprint bits (0/1, paths of 1 to 7 bonds) per molecule. The model learns to restore masked descriptors, fingerprint bits and graph nodes",
+      "label_origin": "computed",
+      "reason_code": "public_dataset",
+      "reason": "Public list of nearly all ChEMBL 29 structures, so it is linked. The file is 122 MB, or 28 MB inside the 29 MB zip.",
+      "dataset_url": "https://doi.org/10.6084/m9.figshare.19914811",
+      "source_key": "datasets/chembl29/smiles.smi",
+      "data_license": "CC-BY-SA-3.0",
+      "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about",
+      "data_license_basis": "database-terms",
+      "evidence": "Li et al., Nature Communications 2023 (PMC10663446): 'around two million molecules from the ChEMBL29 dataset', and Data availability, which links the figshare deposit; rows counted in smiles.smi; its first 160,297 rows compared with chembl_29_chemreps.txt.gz from EMBL-EBI (same order, 5 SMILES differ, only in stereo marks); ChEMBL 29 release notes (2,084,724 compounds with a structure); preprocess_pretrain_dataset.py and train_kpgt.py in github.com/lihan97/KPGT; the weights in light.ts.pt match the authors' pretrained base.pth (figshare 19914778)",
+      "confidence": "high",
+      "note": "2,084,723 rows, 2,084,591 different SMILES. The deposit has only the SMILES of this set: the descriptors and fingerprints are computed with the authors' script. The training code reads the whole list, with no validation split. The other datasets in the zip (BACE, Tox21 and others) are benchmarks for fine-tuned models, which are not served here. The curves that normalise the descriptors come from the descriptastorus package and were fitted on 100,000 compounds of the Novartis internal catalogue (Yang et al. 2019), which are not public."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and provenance.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  }
+}
